@@ -1,0 +1,21 @@
+# Project additions to the predefined blocked-domain list.
+# One domain per line. Lines starting with # are ignored.
+# Email alias and relay services:
+addy.io
+aleeas.com
+anonaddy.com
+anonaddy.me
+mozmail.com
+passinbox.com
+privaterelay.appleid.com
+relay.firefox.com
+simplelogin.com
+simplelogin.fr
+slmail.me
+# Personal mailbox providers:
+hey.com
+mailbox.org
+proton.ch
+startmail.com
+# Regional personal providers:
+zohomail.in

@@ -1,0 +1,49 @@
+<?xml version="1.0"?>
+<ruleset name="Business Email Field for Contact Form 7">
+	<description>Coding standards for Business Email Field for Contact Form 7.</description>
+
+	<file>.</file>
+
+	<exclude-pattern>*/vendor/*</exclude-pattern>
+	<exclude-pattern>*/node_modules/*</exclude-pattern>
+	<exclude-pattern>*/build/*</exclude-pattern>
+	<!-- Stand-ins for WordPress and CF7 functions and classes; they must use the core names and signatures. -->
+	<exclude-pattern>/tests/bootstrap\.php$</exclude-pattern>
+
+	<arg name="basepath" value="."/>
+	<arg name="extensions" value="php"/>
+	<arg name="parallel" value="8"/>
+	<arg value="ps"/>
+
+	<!-- Keep in sync with the plugin header and readme.txt. -->
+	<config name="minimum_wp_version" value="6.6"/>
+	<config name="testVersion" value="7.4-"/>
+
+	<!-- WordPress includes WordPress-Core, WordPress-Docs and WordPress-Extra. -->
+	<rule ref="WordPress"/>
+	<rule ref="PHPCompatibilityWP"/>
+
+	<rule ref="WordPress.WP.I18n">
+		<properties>
+			<property name="text_domain" type="array">
+				<element value="business-email-field-for-cf7"/>
+			</property>
+		</properties>
+	</rule>
+
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
+		<properties>
+			<property name="prefixes" type="array">
+				<element value="befcf7"/>
+				<element value="BEFCF7"/>
+				<element value="BusinessEmailFieldForCF7"/>
+			</property>
+		</properties>
+		<exclude-pattern>/tests/*</exclude-pattern>
+	</rule>
+
+	<!-- PHPUnit test files use the test-*.php naming convention. -->
+	<rule ref="WordPress.Files.FileName">
+		<exclude-pattern>/tests/*</exclude-pattern>
+	</rule>
+</ruleset>

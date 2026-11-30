@@ -1,0 +1,29 @@
+# Updates readme.txt and the .wordpress-org/ assets (banners, icons,
+# screenshots) on WordPress.org without a new release, for example to bump
+# "Tested up to". Runs when those files change on main.
+#
+# Uses the same SVN_USERNAME and SVN_PASSWORD secrets as deploy.yml.
+
+name: Update WordPress.org readme and assets
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - readme.txt
+      - .wordpress-org/**
+
+jobs:
+  assets:
+    runs-on: ubuntu-latest
+    # Skip until the secrets exist (before WordPress.org approval).
+    if: ${{ vars.WPORG_DEPLOY_ENABLED == 'true' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: 10up/action-wordpress-plugin-asset-update@stable
+        env:
+          SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
+          SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
+          SLUG: business-email-field-for-cf7
+          IGNORE_OTHER_FILES: true

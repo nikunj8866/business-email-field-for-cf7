@@ -1,0 +1,65 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1544px; height: 500px; overflow: hidden; }
+  body {
+    font-family: Ubuntu, "Liberation Sans", sans-serif;
+    background: linear-gradient(135deg, #1E4E8C 0%, #0B2545 70%);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    padding: 0 96px;
+    gap: 72px;
+    position: relative;
+  }
+  body::after {
+    content: "";
+    position: absolute; right: -160px; top: -220px;
+    width: 720px; height: 720px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,255,255,.07) 0%, rgba(255,255,255,0) 70%);
+  }
+  .left { flex: 1 1 auto; display: flex; flex-direction: column; gap: 22px; }
+  .brand { display: flex; align-items: center; gap: 28px; }
+  .brand img { width: 120px; height: 120px; border-radius: 26px; box-shadow: 0 10px 30px rgba(0,0,0,.35); }
+  h1 { font-size: 64px; font-weight: 700; line-height: 1.05; letter-spacing: -1px; }
+  h1 small { display: block; font-size: 32px; font-weight: 400; opacity: .8; letter-spacing: 0; margin-top: 8px; }
+  .tagline { font-size: 30px; opacity: .92; max-width: 640px; line-height: 1.35; }
+  .right { flex: 0 0 600px; display: flex; flex-direction: column; gap: 26px; position: relative; z-index: 1; }
+  .card { background: #fff; color: #1d2327; border-radius: 16px; padding: 26px 30px; box-shadow: 0 16px 40px rgba(0,0,0,.3); }
+  .label { font-size: 20px; color: #50575e; margin-bottom: 10px; }
+  .input { display: flex; align-items: center; justify-content: space-between; border: 3px solid; border-radius: 10px; padding: 14px 18px; font-size: 28px; }
+  .bad .input { border-color: #DC2626; }
+  .good .input { border-color: #16A34A; }
+  .mark { width: 38px; height: 38px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 24px; font-weight: 700; }
+  .bad .mark { background: #DC2626; }
+  .good .mark { background: #16A34A; }
+  .msg { margin-top: 10px; font-size: 20px; }
+  .bad .msg { color: #DC2626; }
+  .good .msg { color: #15803D; }
+</style>
+</head>
+<body>
+  <div class="left">
+    <div class="brand">
+      <img src="icon.svg" alt="">
+      <h1>Business Email Field<small>for Contact Form 7</small></h1>
+    </div>
+    <p class="tagline">Accept work addresses. Block free, personal and disposable email providers.</p>
+  </div>
+  <div class="right">
+    <div class="card bad">
+      <div class="label">Work email</div>
+      <div class="input"><span>jane@gmail.com</span><span class="mark">&#x2715;</span></div>
+      <div class="msg">Personal email providers are not accepted.</div>
+    </div>
+    <div class="card good">
+      <div class="label">Work email</div>
+      <div class="input"><span>jane@acme-corp.com</span><span class="mark">&#x2713;</span></div>
+      <div class="msg">Business email accepted.</div>
+    </div>
+  </div>
+</body>
+</html>
