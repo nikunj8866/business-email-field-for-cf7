@@ -19,7 +19,7 @@ jobs:
     # Skip until the secrets exist (before WordPress.org approval).
     if: ${{ vars.WPORG_DEPLOY_ENABLED == 'true' }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - uses: 10up/action-wordpress-plugin-asset-update@stable
         env:
