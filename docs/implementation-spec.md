@@ -414,7 +414,13 @@ The final validation filter must not override required-field or malformed-email 
 
 ## 7. Error messages and message hooks
 
-Do not add custom message attributes to the form-tag syntax. Do not build a separate message settings UI in v1.0.
+Do not add custom message attributes to the form-tag syntax. Do not build a separate message settings page.
+
+The four messages are added to CF7's own **Messages** tab through the `wpcf7_messages` filter, with keys `befcf7_required`, `befcf7_invalid_email`, `befcf7_blocked_domain` and `befcf7_validation`, so each form can edit them. Message order:
+
+1. The current form's Messages tab value, read with `wpcf7_get_message()`.
+2. The default message below, when that value is empty (forms saved before the plugin was active have none until saved again).
+3. The matching message filter, which receives the result of steps 1-2 as `$message`.
 
 Provide sensible default messages:
 
@@ -765,7 +771,7 @@ The release is ready when all of the following are true:
 - [ ] The final validation filter can override domain-policy decisions without overriding required or malformed-email failures.
 - [ ] All four default error messages and their corresponding message filters work as documented.
 - [ ] Message filters run only when an error is actually reported, and each relevant filter runs once.
-- [ ] No custom message attributes or separate message settings UI are included in v1.0.
+- [ ] No custom message attributes or separate message settings page are included in v1.0; the four messages are editable in each form's CF7 Messages tab.
 - [ ] No external validation services or requests are used.
 - [ ] No plugin assets load on pages that do not render the field.
 - [ ] The domain data file loads only during business email validation.

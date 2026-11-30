@@ -79,6 +79,8 @@ final class Plugin {
 		add_action( 'wpcf7_init', array( Form_Tag::class, 'register' ) );
 		add_action( 'wpcf7_admin_init', array( Form_Tag::class, 'register_tag_generator' ), 20 );
 
+		add_filter( 'wpcf7_messages', array( Message_Manager::class, 'register_cf7_messages' ) );
+
 		add_filter( 'wpcf7_validate_business_email', array( Validation::class, 'validate' ), 10, 2 );
 		add_filter( 'wpcf7_validate_business_email*', array( Validation::class, 'validate' ), 10, 2 );
 	}

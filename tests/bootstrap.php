@@ -157,6 +157,17 @@ function wpcf7_is_email( $text ) {
 	return apply_filters( 'wpcf7_is_email', is_email( $text ), $text );
 }
 
+/**
+ * Returns the current form's Messages tab value. Set values in
+ * $GLOBALS['befcf7_test_form_messages']; unset keys return '' like CF7.
+ *
+ * @param string $status Message key.
+ * @return string
+ */
+function wpcf7_get_message( $status ) {
+	return $GLOBALS['befcf7_test_form_messages'][ $status ] ?? '';
+}
+
 function wpcf7_add_form_tag( $types, $callback, $features = '' ) {
 	$GLOBALS['befcf7_test_form_tags'] = array( $types, $callback, $features );
 }

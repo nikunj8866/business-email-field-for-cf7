@@ -12,7 +12,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Provides default error messages and applies the matching message filter.
+ * Provides error messages, adds them to the CF7 Messages tab and applies the
+ * matching message filter.
+ *
+ * Message order: the form's Messages tab value, then the built-in default if
+ * that is empty, then the developer message filter.
  */
 final class Message_Manager {
 
@@ -22,9 +26,78 @@ final class Message_Manager {
 	const VALIDATION = 'validation';
 
 	/**
+	 * CF7 message keys (Messages tab) for each message type.
+	 *
+	 * @var array<string, string>
+	 */
+	const CF7_KEYS = array(
+		self::REQUIRED   => 'befcf7_required',
+		self::INVALID    => 'befcf7_invalid_email',
+		self::BLOCKED    => 'befcf7_blocked_domain',
+		self::VALIDATION => 'befcf7_validation',
+	);
+
+	/**
+	 * Adds the business email messages to the CF7 Messages tab.
+	 *
+	 * Runs on the `wpcf7_messages` filter.
+	 *
+	 * @param array<string, array{description: string, default: string}> $messages CF7 messages.
+	 * @return array<string, array{description: string, default: string}>
+	 */
+	public static function register_cf7_messages( $messages ) {
+		if ( ! is_array( $messages ) ) {
+			return $messages;
+		}
+
+		$descriptions = array(
+			self::REQUIRED   => __( 'Business email field is required but empty', 'business-email-field-for-cf7' ),
+			self::INVALID    => __( 'Business email address is not a valid email address', 'business-email-field-for-cf7' ),
+			self::BLOCKED    => __( 'Business email address uses a blocked (personal or temporary) domain', 'business-email-field-for-cf7' ),
+			self::VALIDATION => __( 'Business email address was rejected by custom validation code', 'business-email-field-for-cf7' ),
+		);
+
+		foreach ( self::CF7_KEYS as $type => $key ) {
+			$messages[ $key ] = array(
+				'description' => $descriptions[ $type ],
+				'default'     => self::get_default( $type ),
+			);
+		}
+
+		return $messages;
+	}
+
+	/**
+	 * Returns the current form's Messages tab value for a type, or the
+	 * built-in default when the form has none.
+	 *
+	 * Forms saved before this plugin was active have no value until they are
+	 * saved again, and a field left empty in the Messages tab also falls back.
+	 *
+	 * @param string $type One of the class constants.
+	 * @return string
+	 */
+	public static function get_form_message( $type ) {
+		$default = self::get_default( $type );
+
+		if ( ! isset( self::CF7_KEYS[ $type ] ) || ! function_exists( 'wpcf7_get_message' ) ) {
+			return $default;
+		}
+
+		$message = wpcf7_get_message( self::CF7_KEYS[ $type ] );
+
+		if ( ! is_string( $message ) || '' === trim( $message ) ) {
+			return $default;
+		}
+
+		return trim( $message );
+	}
+
+	/**
 	 * Returns the error message for a failed validation.
 	 *
 	 * Call this only when an error is reported. It applies one filter, once.
+	 * The filter receives the form's Messages tab value (or the default).
 	 *
 	 * @param string $type       One of the class constants.
 	 * @param string $email      Submitted email, or empty string for required errors.
@@ -34,7 +107,7 @@ final class Message_Manager {
 	 * @return string Plain-text message.
 	 */
 	public static function get( $type, $email, $domain, $form_id, $field_name ) {
-		$default = self::get_default( $type );
+		$default = self::get_form_message( $type );
 
 		switch ( $type ) {
 			case self::REQUIRED:

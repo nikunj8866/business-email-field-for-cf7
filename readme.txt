@@ -22,9 +22,9 @@ Use it on B2B lead forms, demo requests, quote requests and trial sign-ups where
 * Required (`[business_email*]`) and optional fields.
 * Over 37,000 free, personal and temporary email domains blocked out of the box.
 * Server-side validation through Contact Form 7. Works with AJAX submissions and several forms on one page.
-* Developer hooks to allow or block domains for the whole site, one form or one field.
-* Developer hooks to change every error message.
-* No settings page, no database writes, no front-end CSS or JavaScript and no external requests.
+* Developer hooks to allow or block domains for the whole site, one form or one field, and to override messages in code.
+* Error messages you can edit per form in the Contact Form 7 **Messages** tab.
+* No settings page of its own, no extra database tables or options, no front-end CSS or JavaScript and no external requests.
 
 = What it does not do =
 
@@ -86,6 +86,12 @@ add_filter( 'befcf7_blocked_domains', function ( $domains ) {
 
 = How do I change the error message? =
 
+Edit the form, open the **Messages** tab and change the four "Business email" messages. Each form has its own messages.
+
+Forms created before you activated this plugin show the default messages there; save the form once to store them.
+
+To change a message in code instead (for example for every form at once), use a filter:
+
 `
 add_filter( 'befcf7_blocked_domain_message', function ( $message ) {
 	return 'Please use your company email address.';
@@ -98,7 +104,7 @@ Yes. Use the form and field filters described under **Developer hooks**. A field
 
 = Is there a settings page? =
 
-No. Rules and messages are changed with filters, so they can live in version control.
+No. Error messages are edited in each form's Messages tab. Domain rules are changed with filters, so they can live in version control.
 
 = Does it work without Contact Form 7? =
 
@@ -110,6 +116,7 @@ No. WordPress asks you to install Contact Form 7 first. If Contact Form 7 is mis
 2. A company email address is accepted and the message is sent.
 3. The Business Email panel in the Contact Form 7 form-tag generator.
 4. The `[business_email*]` form-tag in the Contact Form 7 form editor.
+5. The business email error messages in the form's Messages tab.
 
 == Developer hooks ==
 
@@ -166,7 +173,9 @@ add_filter( 'befcf7_validate_business_email', function ( $is_valid, $email, $dom
 
 = Messages =
 
-Each message filter receives `( string $message, string $email, string $domain, int $form_id, string $field_name )` and runs once, only when that error is shown. HTML tags are stripped. An empty or non-string return value falls back to the default.
+Messages come from the form's **Messages** tab (or the default below if that field is empty), then pass through the matching filter, so code can still override them for a form or field.
+
+Each message filter receives `( string $message, string $email, string $domain, int $form_id, string $field_name )` and runs once, only when that error is shown. `$message` is the Messages tab value. HTML tags are stripped. An empty or non-string return value falls back to the Messages tab value.
 
 * `befcf7_required_message` - required field is empty. `$email` and `$domain` are empty. Default: "Please enter your business email address."
 * `befcf7_invalid_email_message` - not a valid email address, too long, or an unsupported domain format. `$domain` is empty. Default: "Please enter a valid email address."
