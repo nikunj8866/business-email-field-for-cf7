@@ -2,8 +2,8 @@
 ## Final Implementation Specification — v1.0.0
 
 **Plugin name:** Business Email Field for Contact Form 7  
-**Plugin slug:** `business-email-field-for-cf7`  
-**Text domain:** `business-email-field-for-cf7`  
+**Plugin slug:** `business-email-field-for-contact-form-7`  
+**Text domain:** `business-email-field-for-contact-form-7`  
 **PHP / hook prefix:** `befcf7_`  
 **Initial version:** `1.0.0`
 
@@ -491,8 +491,8 @@ Keep responsibilities separated so domain policy, CF7 integration, and message h
 Suggested structure:
 
 ```text
-business-email-field-for-cf7/
-├── business-email-field-for-cf7.php
+business-email-field-for-contact-form-7/
+├── business-email-field-for-contact-form-7.php
 ├── readme.txt
 ├── composer.json
 ├── phpcs.xml.dist
@@ -614,7 +614,7 @@ Keep the domain validator independent from the CF7 validation adapter. Keep the 
 
 - Make all user-facing strings translation-ready.
 - Include a valid plugin header and WordPress.org-compatible `readme.txt`.
-- Use the text domain `business-email-field-for-cf7`.
+- Use the text domain `business-email-field-for-contact-form-7`.
 - Run Plugin Check and relevant automated tests before release.
 
 ---

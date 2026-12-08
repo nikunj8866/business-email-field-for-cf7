@@ -108,12 +108,12 @@ final class Plugin {
 		if ( defined( 'WPCF7_VERSION' ) ) {
 			$message = sprintf(
 				/* translators: 1: Required Contact Form 7 version. 2: Installed Contact Form 7 version. */
-				__( 'Business Email Field for Contact Form 7 requires Contact Form 7 version %1$s or later. You have version %2$s.', 'business-email-field-for-cf7' ),
+				__( 'Business Email Field for Contact Form 7 requires Contact Form 7 version %1$s or later. You have version %2$s.', 'business-email-field-for-contact-form-7' ),
 				BEFCF7_MIN_CF7_VERSION,
 				WPCF7_VERSION
 			);
 		} else {
-			$message = __( 'Business Email Field for Contact Form 7 requires the Contact Form 7 plugin to be installed and active.', 'business-email-field-for-cf7' );
+			$message = __( 'Business Email Field for Contact Form 7 requires the Contact Form 7 plugin to be installed and active.', 'business-email-field-for-contact-form-7' );
 		}
 
 		printf(

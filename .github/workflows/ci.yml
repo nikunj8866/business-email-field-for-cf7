@@ -39,8 +39,8 @@ jobs:
       - uses: actions/checkout@v7
       - name: Build release folder
         run: |
-          mkdir -p build/business-email-field-for-cf7
-          rsync -a --exclude-from=.distignore ./ build/business-email-field-for-cf7/
+          mkdir -p build/business-email-field-for-contact-form-7
+          rsync -a --exclude-from=.distignore ./ build/business-email-field-for-contact-form-7/
       - uses: wordpress/plugin-check-action@v1
         with:
-          build-dir: build/business-email-field-for-cf7
+          build-dir: build/business-email-field-for-contact-form-7

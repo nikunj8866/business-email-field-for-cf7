@@ -51,10 +51,10 @@ final class Message_Manager {
 		}
 
 		$descriptions = array(
-			self::REQUIRED   => __( 'Business email field is required but empty', 'business-email-field-for-cf7' ),
-			self::INVALID    => __( 'Business email address is not a valid email address', 'business-email-field-for-cf7' ),
-			self::BLOCKED    => __( 'Business email address uses a blocked (personal or temporary) domain', 'business-email-field-for-cf7' ),
-			self::VALIDATION => __( 'Business email address was rejected by custom validation code', 'business-email-field-for-cf7' ),
+			self::REQUIRED   => __( 'Business email field is required but empty', 'business-email-field-for-contact-form-7' ),
+			self::INVALID    => __( 'Business email address is not a valid email address', 'business-email-field-for-contact-form-7' ),
+			self::BLOCKED    => __( 'Business email address uses a blocked (personal or temporary) domain', 'business-email-field-for-contact-form-7' ),
+			self::VALIDATION => __( 'Business email address was rejected by custom validation code', 'business-email-field-for-contact-form-7' ),
 		);
 
 		foreach ( self::CF7_KEYS as $type => $key ) {
@@ -189,16 +189,16 @@ final class Message_Manager {
 	public static function get_default( $type ) {
 		switch ( $type ) {
 			case self::REQUIRED:
-				return __( 'Please enter your business email address.', 'business-email-field-for-cf7' );
+				return __( 'Please enter your business email address.', 'business-email-field-for-contact-form-7' );
 
 			case self::INVALID:
-				return __( 'Please enter a valid email address.', 'business-email-field-for-cf7' );
+				return __( 'Please enter a valid email address.', 'business-email-field-for-contact-form-7' );
 
 			case self::BLOCKED:
-				return __( 'Please use your business email address. Personal email providers are not accepted.', 'business-email-field-for-cf7' );
+				return __( 'Please use your business email address. Personal email providers are not accepted.', 'business-email-field-for-contact-form-7' );
 
 			default:
-				return __( 'Please enter an accepted business email address.', 'business-email-field-for-cf7' );
+				return __( 'Please enter an accepted business email address.', 'business-email-field-for-contact-form-7' );
 		}
 	}
 }

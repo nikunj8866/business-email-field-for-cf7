@@ -10,7 +10,7 @@
  * Author URI:        https://profiles.wordpress.org/nikunj8866/
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
- * Text Domain:       business-email-field-for-cf7
+ * Text Domain:       business-email-field-for-contact-form-7
  *
  * @package BusinessEmailFieldForCF7
  */

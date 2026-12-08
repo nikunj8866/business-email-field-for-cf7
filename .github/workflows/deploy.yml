@@ -27,8 +27,8 @@ jobs:
       - name: Check that the tag matches the plugin version
         run: |
           TAG="${GITHUB_REF_NAME#v}"
-          HEADER=$(grep -m1 -E '^\s*\*\s*Version:' business-email-field-for-cf7.php | awk '{print $NF}')
-          CONSTANT=$(grep -m1 "BEFCF7_VERSION'" business-email-field-for-cf7.php | grep -oE "[0-9]+\.[0-9]+\.[0-9]+")
+          HEADER=$(grep -m1 -E '^\s*\*\s*Version:' business-email-field-for-contact-form-7.php | awk '{print $NF}')
+          CONSTANT=$(grep -m1 "BEFCF7_VERSION'" business-email-field-for-contact-form-7.php | grep -oE "[0-9]+\.[0-9]+\.[0-9]+")
           STABLE=$(grep -m1 -i '^Stable tag:' readme.txt | awk '{print $NF}')
           echo "tag=$TAG header=$HEADER constant=$CONSTANT stable=$STABLE"
           if [ "$TAG" != "$HEADER" ] || [ "$TAG" != "$CONSTANT" ] || [ "$TAG" != "$STABLE" ]; then
@@ -44,7 +44,7 @@ jobs:
         env:
           SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
           SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
-          SLUG: business-email-field-for-cf7
+          SLUG: business-email-field-for-contact-form-7
           VERSION: ${{ github.event.release.tag_name }}
 
       - name: Attach the zip to the GitHub release

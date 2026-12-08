@@ -21,14 +21,14 @@ composer install
 composer lint        # WordPress Coding Standards (must report no errors or warnings)
 composer lint:fix    # fix what can be fixed automatically
 composer test        # PHPUnit
-composer package     # build build/business-email-field-for-cf7.zip (uses .distignore)
+composer package     # build build/business-email-field-for-contact-form-7.zip (uses .distignore)
 ```
 
 ## Project layout
 
 | Path | Purpose |
 |---|---|
-| `business-email-field-for-cf7.php` | Plugin header and bootstrap |
+| `business-email-field-for-contact-form-7.php` | Plugin header and bootstrap |
 | `includes/` | Plugin classes |
 | `includes/data/blocked-domains.php` | Generated blocked-domain list. Do not edit by hand. |
 | `bin/build-blocked-domains.php` | Rebuilds the list: `composer build:domains` |
@@ -43,8 +43,8 @@ Only the files not listed in `.distignore` ship in the plugin zip.
 
 1. Refresh the domain list: `composer build:domains`, then `composer test`.
 2. Bump the version in three places, all to the same value:
-   - `Version:` in `business-email-field-for-cf7.php`
-   - `BEFCF7_VERSION` in `business-email-field-for-cf7.php`
+   - `Version:` in `business-email-field-for-contact-form-7.php`
+   - `BEFCF7_VERSION` in `business-email-field-for-contact-form-7.php`
    - `Stable tag:` in `readme.txt`
 3. Add a changelog entry to `readme.txt` and update `Tested up to` if needed.
 4. Commit and push to `main`, and wait for CI to pass.

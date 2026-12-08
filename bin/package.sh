@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# Builds build/business-email-field-for-cf7.zip for upload to WordPress.org,
+# Builds build/business-email-field-for-contact-form-7.zip for upload to WordPress.org,
 # excluding everything listed in .distignore.
 set -euo pipefail
 
-SLUG="business-email-field-for-cf7"
+SLUG="business-email-field-for-contact-form-7"
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 BUILD="$ROOT/build"
 

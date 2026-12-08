@@ -26,7 +26,7 @@
 	<rule ref="WordPress.WP.I18n">
 		<properties>
 			<property name="text_domain" type="array">
-				<element value="business-email-field-for-cf7"/>
+				<element value="business-email-field-for-contact-form-7"/>
 			</property>
 		</properties>
 	</rule>

@@ -49,7 +49,7 @@ The full MIT License notice is included in `includes/data/blocked-domains.php`.
 == Installation ==
 
 1. Install and activate [Contact Form 7](https://wordpress.org/plugins/contact-form-7/) 6.0 or later.
-2. Install and activate this plugin from **Plugins > Add New**, or upload the `business-email-field-for-cf7` folder to `/wp-content/plugins/`.
+2. Install and activate this plugin from **Plugins > Add New**, or upload the `business-email-field-for-contact-form-7` folder to `/wp-content/plugins/`.
 3. Edit a contact form and click **business email** in the form-tag generator, or type the tag yourself:
 
 `[business_email* your-email placeholder "Your work email"]`

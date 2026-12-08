@@ -25,5 +25,5 @@ jobs:
         env:
           SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
           SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
-          SLUG: business-email-field-for-cf7
+          SLUG: business-email-field-for-contact-form-7
           IGNORE_OTHER_FILES: true

@@ -133,7 +133,7 @@ final class Form_Tag {
 	public static function register_tag_generator() {
 		\WPCF7_TagGenerator::get_instance()->add(
 			self::TYPE,
-			__( 'business email', 'business-email-field-for-cf7' ),
+			__( 'business email', 'business-email-field-for-contact-form-7' ),
 			array( __CLASS__, 'render_tag_generator' ),
 			array( 'version' => '2' )
 		);
@@ -151,8 +151,8 @@ final class Form_Tag {
 
 		?>
 		<header class="description-box">
-			<h3><?php esc_html_e( 'Business email field form-tag generator', 'business-email-field-for-cf7' ); ?></h3>
-			<p><?php esc_html_e( 'Generates a form-tag for an email field that rejects personal and temporary email domains.', 'business-email-field-for-cf7' ); ?></p>
+			<h3><?php esc_html_e( 'Business email field form-tag generator', 'business-email-field-for-contact-form-7' ); ?></h3>
+			<p><?php esc_html_e( 'Generates a form-tag for an email field that rejects personal and temporary email domains.', 'business-email-field-for-contact-form-7' ); ?></p>
 		</header>
 
 		<div class="control-box">
@@ -162,7 +162,7 @@ final class Form_Tag {
 				array(
 					'with_required'  => true,
 					'select_options' => array(
-						self::TYPE => __( 'Business email field', 'business-email-field-for-cf7' ),
+						self::TYPE => __( 'Business email field', 'business-email-field-for-contact-form-7' ),
 					),
 				)
 			);
