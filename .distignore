@@ -16,4 +16,4 @@
 /.wordpress-org
 /docs
 /.gitattributes
-/.wp-env.json
+/.wp-env.override.json
